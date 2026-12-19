@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zynphora AI Technologies — Intelligent Technology for Healthcare</title>
+<meta name="description" content="Zynphora AI Technologies builds practical AI automation for clinics and healthcare teams: WhatsApp AI receptionist, medical billing denial triage, document extraction, RAG assistants and AI agents. Live demos, honest pilot pricing.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e7c86'/%3E%3Cpath d='M18 18h28L26 42h22v6H16l20-24H18z' fill='white'/%3E%3C/svg%3E">
+<style>
+:root{--teal:#0e7c86;--teal-dark:#0a5c64;--blue:#1457a8;--ink:#12262e;--muted:#4c626b;--bg:#f7fbfc;--card:#ffffff;--line:#d9e8ea;--soft:#e8f4f5;--accent:#eaf2fb;--radius:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+a{color:var(--teal-dark);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 0}
+.brand{display:flex;align-items:center;gap:12px;color:var(--ink)}
+.brand:hover{text-decoration:none}
+.logo{width:44px;height:44px;flex:0 0 44px}
+.brand-name{font-weight:800;font-size:1.18rem;letter-spacing:.2px;line-height:1.15}
+.brand-name span{color:var(--teal)}
+.brand-sub{font-size:.72rem;color:var(--muted);letter-spacing:.14em;text-transform:uppercase}
+nav.links{display:flex;gap:22px;align-items:center;font-size:.95rem;font-weight:600}
+nav.links a{color:var(--ink)}
+.btn{display:inline-block;background:var(--teal);color:#fff!important;padding:11px 20px;border-radius:999px;font-weight:700;border:1px solid var(--teal)}
+.btn:hover{background:var(--teal-dark);text-decoration:none}
+.btn.ghost{background:#fff;color:var(--teal-dark)!important}
+.btn.ghost:hover{background:var(--soft)}
+.menu-btn{display:none;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:1rem;cursor:pointer}
+.hero{background:linear-gradient(135deg,#eef8f8 0%,#eaf2fb 100%);border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:42px;align-items:center;padding:72px 0 64px}
+.eyebrow{display:inline-block;background:#fff;border:1px solid var(--line);color:var(--teal-dark);font-weight:700;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:999px;margin-bottom:18px}
+h1{font-size:clamp(2.1rem,4.6vw,3.4rem);line-height:1.12;letter-spacing:-.02em;margin-bottom:18px}
+h1 .hl{color:var(--teal)}
+.lead{font-size:1.12rem;color:var(--muted);max-width:620px;margin-bottom:26px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.hero-note{font-size:.92rem;color:var(--muted)}
+.hero-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:0 14px 36px rgba(14,124,134,.10)}
+.hero-card h3{font-size:1rem;margin-bottom:14px}
+.hero-card ul{list-style:none}
+.hero-card li{padding:10px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;font-size:.95rem}
+.hero-card li:last-child{border-bottom:none}
+.hero-card b{color:var(--teal-dark);white-space:nowrap}
+section{padding:72px 0}
+section.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.kicker{color:var(--teal);font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:.78rem;margin-bottom:10px}
+h2{font-size:clamp(1.7rem,3vw,2.3rem);line-height:1.2;letter-spacing:-.01em;margin-bottom:14px}
+.sub{color:var(--muted);max-width:760px;margin-bottom:36px}
+.grid{display:grid;gap:20px}
+.grid.c2{grid-template-columns:repeat(2,1fr)}
+.grid.c3{grid-template-columns:repeat(3,1fr)}
+.grid.c4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.card h3{font-size:1.12rem;margin-bottom:10px}
+.card p{color:var(--muted);font-size:.96rem}
+.card ul{margin:14px 0 0 18px;color:var(--muted);font-size:.95rem}
+.icon{width:46px;height:46px;border-radius:12px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:16px}
+.price-tag{margin-top:16px;font-weight:800;color:var(--teal-dark)}
+.tag{display:inline-block;background:var(--accent);color:var(--blue);font-size:.74rem;font-weight:700;padding:3px 10px;border-radius:999px;margin-bottom:12px}
+.tag.warn{background:#fdf3e3;color:#8a5a12}
+.demo-card{display:flex;flex-direction:column}
+.demo-card p{flex:1}
+.demo-link{margin-top:16px;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+.stat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px 14px}
+.stat .num{font-size:2rem;font-weight:800;color:var(--teal-dark);line-height:1.1}
+.stat .lbl{color:var(--muted);font-size:.9rem;margin-top:6px}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:42px;align-items:start}
+.about-grid p{color:var(--muted);margin-bottom:16px}
+.about-grid p strong{color:var(--ink)}
+.cert-list{list-style:none}
+.cert-list li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 16px;margin-bottom:10px;font-size:.95rem}
+.cert-list li span{color:var(--muted);display:block;font-size:.85rem}
+.notice{background:var(--soft);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.notice h3{margin-bottom:10px}
+.notice p,.notice li{color:var(--muted);font-size:.96rem}
+.notice ul{margin:10px 0 0 18px}
+.price-card{position:relative}
+.price-card.featured{border:2px solid var(--teal)}
+.badge{position:absolute;top:-13px;left:22px;background:var(--teal);color:#fff;font-size:.74rem;font-weight:800;padding:4px 12px;border-radius:999px;letter-spacing:.05em}
+.big-price{font-size:1.65rem;font-weight:800;color:var(--ink);margin:8px 0 2px}
+.big-price small{font-size:.9rem;color:var(--muted);font-weight:600}
+.contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:42px;align-items:start}
+.contact-box{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+.contact-box p{margin-bottom:12px;color:var(--muted)}
+.contact-box p strong{color:var(--ink)}
+footer{background:#0d2b32;color:#cfe3e6;padding:44px 0 30px}
+footer a{color:#fff}
+.foot{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap}
+.foot small{color:#9dbec3}
+@media(max-width:900px){
+  .hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}
+  .grid.c3,.grid.c4{grid-template-columns:repeat(2,1fr)}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  nav.links{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;flex-direction:column;align-items:flex-start;padding:18px 22px;border-bottom:1px solid var(--line)}
+  nav.links.open{display:flex}
+  .menu-btn{display:block}
+}
+@media(max-width:560px){
+  .grid.c2,.grid.c3,.grid.c4{grid-template-columns:1fr}
+  section{padding:52px 0}
+  .hero-grid{padding:48px 0}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#home" aria-label="Zynphora AI Technologies home">
+      <svg class="logo" viewBox="0 0 64 64" role="img" aria-label="Zynphora logo"><rect width="64" height="64" rx="14" fill="#0e7c86"/><path d="M18 18h28L26 42h22v6H16l20-24H18z" fill="#fff"/><circle cx="50" cy="14" r="4" fill="#1457a8"/></svg>
+      <span>
+        <span class="brand-name">Zynphora <span>AI</span></span><br>
+        <span class="brand-sub">Technologies</span>
+      </span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰ Menu</button>
+    <nav class="links" id="navLinks">
+      <a href="#solutions">Solutions</a>
+      <a href="#demos">Live Demos</a>
+      <a href="#about">About</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#contact" class="btn">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="home">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Intelligent Technology for Healthcare</span>
+        <h1>Practical AI automation for <span class="hl">clinics and healthcare teams</span></h1>
+        <p class="lead">Zynphora AI Technologies builds AI receptionists, medical billing automation, document workflows and AI agents that remove repetitive office work — so healthcare teams can spend more time on patients. Every system below has a live demo you can open and test today.</p>
+        <div class="hero-cta">
+          <a class="btn" href="#demos">See live demos</a>
+          <a class="btn ghost" href="#pricing">Pilot pricing</a>
+        </div>
+        <p class="hero-note">Early-stage and honest about it: we are taking our first pilot clients now. No fake client logos, no invented numbers — just working demos and clear pilot terms.</p>
+      </div>
+      <div class="hero-card">
+        <h3>What we actually build</h3>
+        <ul>
+          <li><span>WhatsApp AI receptionist (Arabic / English / Urdu)</span><b>Live demo</b></li>
+          <li><span>Voice AI receptionist</span><b>Live demo</b></li>
+          <li><span>Medical billing denial triage</span><b>Live demo</b></li>
+          <li><span>RAG knowledge assistant with evals</span><b>Live demo</b></li>
+          <li><span>CRM lead-to-booking automation</span><b>Live demo</b></li>
+          <li><span>Document extraction pipeline</span><b>Live demo</b></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- HONEST NUMBERS -->
+  <section style="padding:44px 0">
+    <div class="wrap">
+      <div class="stats">
+        <div class="stat"><div class="num">10</div><div class="lbl">Live demos you can open and test</div></div>
+        <div class="stat"><div class="num">284</div><div class="lbl">Research papers published on our open site</div></div>
+        <div class="stat"><div class="num">6</div><div class="lbl">Coursera certificates in healthcare AI &amp; agents</div></div>
+        <div class="stat"><div class="num">3</div><div class="lbl">Languages for the AI receptionist: Arabic, English, Urdu</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOLUTIONS -->
+  <section class="alt" id="solutions">
+    <div class="wrap">
+      <p class="kicker">Solutions</p>
+      <h2>Services we can deliver today</h2>
+      <p class="sub">Four focused services. Each one starts as a small, fixed-scope pilot with a working demo first — you see the system before you commit to anything larger.</p>
+      <div class="grid c2">
+        <div class="card">
+          <div class="icon">💬</div>
+          <h3>1. Clinic &amp; Hospital Automation</h3>
+          <p>An AI receptionist on WhatsApp and voice that answers patient questions, books appointments and sends reminders — in Arabic, English and Urdu.</p>
+          <ul>
+            <li>WhatsApp AI receptionist with booking flow</li>
+            <li>Voice AI receptionist (Arabic / English)</li>
+            <li>Appointment reminders and follow-ups</li>
+            <li>Human handover when a person is needed</li>
+          </ul>
+          <p class="price-tag">Pilot: $900 setup + $500/month — or start with a smaller pilot</p>
+        </div>
+        <div class="card">
+          <div class="icon">🧾</div>
+          <h3>2. Medical Billing Automation</h3>
+          <p>Denial triage automation for US medical billing and RCM teams: classify denials, prioritise follow-up work and draft next actions for your staff to approve.</p>
+          <ul>
+            <li>Denial classification and prioritisation</li>
+            <li>Next-action drafts for human review</li>
+            <li>92.3% agreement on synthetic test data (labelled clearly in the demo)</li>
+            <li>No patient data before a signed agreement / BAA</li>
+          </ul>
+          <p class="price-tag">Pilot: fixed-scope denial-triage pilot — priced after a short scoping call</p>
+        </div>
+        <div class="card">
+          <div class="icon">📄</div>
+          <h3>3. Regulatory Documentation Assistance</h3>
+          <p>AI assistance for reviewing and extracting information from regulatory and scientific documents, with a human reviewer always in control.</p>
+          <ul>
+            <li>Document review and information extraction assistance</li>
+            <li>Structured summaries with source references</li>
+            <li>Human review is required before any use</li>
+            <li>We do <strong>not</strong> claim eCTD submission services</li>
+          </ul>
+          <p class="price-tag">Pilot: document-set pilot — priced by volume after scoping</p>
+        </div>
+        <div class="card">
+          <div class="icon">🤖</div>
+          <h3>4. AI Agents &amp; RAG Systems</h3>
+          <p>Custom AI agents and retrieval systems for operations teams, built with evaluation so you can measure quality instead of guessing.</p>
+          <ul>
+            <li>CRM lead-to-booking automation</li>
+            <li>Support ticket triage agents</li>
+            <li>Document extraction pipelines</li>
+            <li>RAG knowledge assistants with evals (44/50 on our eval set)</li>
+          </ul>
+          <p class="price-tag">Pilot: one workflow, fixed scope — priced after scoping</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEMOS -->
+  <section id="demos">
+    <div class="wrap">
+      <p class="kicker">Live Demos</p>
+      <h2>Open them. Test them. Judge for yourself.</h2>
+      <p class="sub">These are real, working systems — not screenshots. Where a demo uses synthetic (made-up) data, it says so clearly. No real patient data is used in any demo.</p>
+      <div class="grid c3">
+        <div class="card demo-card"><span class="tag">Clinic Automation</span><h3>WhatsApp AI Receptionist</h3><p>Chat-based AI receptionist for clinics: answers questions and handles the booking conversation.</p><a class="demo-link" href="https://clinic-demo.fastapicloud.dev/receptionist" target="_blank" rel="noopener">Open live demo →</a></div>
+        <div class="card demo-card"><span class="tag">Clinic Automation</span><h3>Voice AI Receptionist</h3><p>Voice receptionist demo in Arabic and English for private clinics in the Gulf and beyond.</p><a class="demo-link" href="https://zubair0153715.github.io/voice-ai-receptionist/" target="_blank" rel="noopener">Open live demo →</a></div>
+        <div class="card demo-card"><span class="tag">AI Agents</span><h3>CRM Lead-to-Booking</h3><p>Automation that takes a new lead through follow-up to a booked appointment, with status tracking.</p><a class="demo-link" href="https://zubair0153715.github.io/crm-lead-to-booking-automation/" target="_blank" rel="noopener">Open live demo →</a></div>
+        <div class="card demo-card"><span class="tag warn">Synthetic data</span><h3>Medical Billing Denial Triage</h3><p>Classifies billing denials and suggests next actions. 92.3% agreement measured on synthetic data — labelled in the demo.</p><a class="demo-link" href="https://zubair0153715.github.io/medical-billing-denial-triage/" target="_blank" rel="noopener">Open live demo →</a></div>
+        <div class="card demo-card"><span class="tag">RAG + Evals</span><h3>RAG Knowledge Assistant</h3><p>Retrieval-augmented assistant with a published evaluation set: 44/50 on our eval questions.</p><a class="demo-link" href="https://zubair0153715.github.io/rag-knowledge-assistant-evals/" target="_blank" rel="noopener">Open live demo →</a></div>
+        <div class="card demo-card"><span class="tag">AI Agents</span><h3>Support Ticket Triage</h3><p>An agent that reads incoming support tickets, categorises them and routes them to the right queue.</p><a class="demo-link" href="https://zubair0153715.github.io/support-ticket-triage-agent/" target="_blank" rel="noopener">Open live demo →</a></div>
+        <div class="card demo-card"><span class="tag">Documents</span><h3>Document Extraction Pipeline</h3><p>Extracts structured fields from documents so staff stop re-typing the same information.</p><a class="demo-link" href="https://zubair0153715.github.io/document-extraction-pipeline/" target="_blank" rel="noopener">Open live demo →</a></div>
+        <div class="card demo-card"><span class="tag">Research</span><h3>LeadForge — Drug Discovery</h3><p>Computational drug-discovery platform: target analysis and molecular docking for early research triage.</p><a class="demo-link" href="https://clinic-demo.fastapicloud.dev/discovery" target="_blank" rel="noopener">Open live demo →</a></div>
+        <div class="card demo-card"><span class="tag">Research Demo</span><h3>AI Deception Signals Demo</h3><p>Explores signal-deviation estimates from face and voice. An honest research demo — not a lie detector.</p><a class="demo-link" href="https://zubair0153715.github.io/ai-deception-signals-demo/" target="_blank" rel="noopener">Open live demo →</a></div>
+        <div class="card demo-card"><span class="tag">Research Demo</span><h3>Animal Signals Demo</h3><p>Explores animal sound signal patterns with sourced reference data. An estimate tool — not animal translation.</p><a class="demo-link" href="https://zubair0153715.github.io/animal-signals-demo/" target="_blank" rel="noopener">Open live demo →</a></div>
+        <div class="card demo-card"><span class="tag">Research</span><h3>284 Research Papers</h3><p>Our open research site: computational papers across health, brain, space, natural and social science.</p><a class="demo-link" href="https://zubair0153715.github.io/daily-health-papers/" target="_blank" rel="noopener">Visit research site →</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="alt" id="about">
+    <div class="wrap">
+      <p class="kicker">About</p>
+      <h2>Built by a pharmacy student who ships</h2>
+      <div class="about-grid">
+        <div>
+          <p><strong>Zynphora AI Technologies</strong> was founded by <strong>Zubair Ahmed</strong>, a 2nd-year Pharm-D student at SMBBMU Larkana, Pakistan (degree expected March 2030).</p>
+          <p>The idea is simple: healthcare runs on repetitive office work — answering the same questions, chasing bookings, sorting denials, re-typing documents. Zubair builds AI systems that take that work off people's plates, and he proves each one with a live demo before asking anyone to pay for it.</p>
+          <p>Alongside Zynphora, he publishes computational research openly — <strong>284 papers</strong> on the <a href="https://zubair0153715.github.io/daily-health-papers/" target="_blank" rel="noopener">daily research site</a> — covering drug discovery, healthcare AI and more.</p>
+          <p>We are at the start: revenue is $0 today and we have no clients yet. That is exactly why our first pilots are small, fixed-scope and priced to prove value first. What we offer instead of a client list is working software you can test right now.</p>
+        </div>
+        <div>
+          <h3 style="margin-bottom:14px">Founder certificates (Coursera)</h3>
+          <ul class="cert-list">
+            <li>AI Agents in Healthcare</li>
+            <li>AI in Healthcare &amp; Drug Discovery</li>
+            <li>Workplace Automation with GenAI</li>
+            <li>Building Basic AI Agents</li>
+            <li>AI Agents &amp; Automation Specialization</li>
+            <li>AI Fundamentals for Healthcare Professionals <span>Google</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="height:44px"></div>
+      <p class="kicker">AI Operations</p>
+      <h2 style="font-size:1.6rem">How a small team does the work of a bigger one</h2>
+      <p class="sub">Zynphora runs AI-assisted operations: specialised AI agents support the founder's work. These are software agents, not employees — a human reviews and approves everything that leaves the building.</p>
+      <div class="grid c3">
+        <div class="card"><h3>Lead Generation</h3><p>Finds and qualifies clinics and healthcare teams that match our services.</p></div>
+        <div class="card"><h3>Sales Preparation</h3><p>Researches each prospect and prepares tailored demo material.</p></div>
+        <div class="card"><h3>Research</h3><p>Tracks healthcare AI research and supports our open papers programme.</p></div>
+        <div class="card"><h3>Proposals</h3><p>Drafts pilot proposals and scopes for human review and approval.</p></div>
+        <div class="card"><h3>Quality Assurance</h3><p>Runs evaluations on our agents and demos so quality is measured, not assumed.</p></div>
+        <div class="card"><h3>Support</h3><p>Triages incoming questions and drafts replies for human approval.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPLIANCE -->
+  <section id="compliance">
+    <div class="wrap">
+      <p class="kicker">Privacy &amp; Compliance</p>
+      <h2>Honest about where we stand</h2>
+      <p class="sub">We do not claim certifications we do not have. Here is exactly how we work today:</p>
+      <div class="notice">
+        <h3>Our current position</h3>
+        <ul>
+          <li><strong>No HIPAA, ISO or SOC 2 certification claim.</strong> We are an early-stage company and will not pretend otherwise.</li>
+          <li><strong>Privacy-first design:</strong> systems are built to collect the minimum data needed for the task.</li>
+          <li><strong>Synthetic data in demos:</strong> every public demo uses made-up data, clearly labelled. No real patient data.</li>
+          <li><strong>No patient data before agreement:</strong> we do not receive or process patient data before a signed agreement, including a BAA where one is required.</li>
+          <li><strong>Human-in-the-loop:</strong> AI drafts and suggests; a human reviews and approves before anything affects a patient, a claim or a document.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="alt" id="pricing">
+    <div class="wrap">
+      <p class="kicker">Pricing</p>
+      <h2>First-pilot pricing, in the open</h2>
+      <p class="sub">We are taking our first pilot clients. Pilots are small, fixed-scope and time-boxed, so you can judge real results before any larger commitment. Final pilot price is confirmed in writing after a short scoping call — no surprises.</p>
+      <div class="grid c3">
+        <div class="card price-card featured">
+          <span class="badge">MOST POPULAR PILOT</span>
+          <h3>Clinic AI Receptionist</h3>
+          <p class="big-price">$900 <small>setup</small></p>
+          <p class="big-price" style="font-size:1.2rem">+ $500<small>/month</small></p>
+          <ul>
+            <li>WhatsApp AI receptionist (Arabic / English / Urdu)</li>
+            <li>Booking flow + reminders</li>
+            <li>Human handover</li>
+            <li>Smaller pilot available if you want to start lighter</li>
+          </ul>
+        </div>
+        <div class="card price-card">
+          <h3>Medical Billing Pilot</h3>
+          <p class="big-price">Fixed scope</p>
+          <p>Priced after scoping</p>
+          <ul>
+            <li>Denial triage on synthetic or agreed data first</li>
+            <li>Next-action drafts for your team</li>
+            <li>Measured agreement reported honestly</li>
+            <li>No patient data before agreement / BAA</li>
+          </ul>
+        </div>
+        <div class="card price-card">
+          <h3>AI Agent / RAG Pilot</h3>
+          <p class="big-price">One workflow</p>
+          <p>Priced after scoping</p>
+          <ul>
+            <li>CRM, support triage or document extraction</li>
+            <li>RAG assistant with an eval set</li>
+            <li>Quality measured before handover</li>
+            <li>Human-in-the-loop by design</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap contact-grid">
+      <div>
+        <p class="kicker">Contact</p>
+        <h2>Start with a demo, then a pilot</h2>
+        <p class="sub" style="margin-bottom:18px">Tell us which demo you tried and what repetitive work you want to remove. We reply with a fixed-scope pilot proposal — or an honest "we are not the right fit" if that is the truth.</p>
+        <a class="btn" href="mailto:za0153715@gmail.com?subject=Zynphora%20pilot%20enquiry">Email us</a>
+      </div>
+      <div class="contact-box">
+        <p><strong>Email:</strong> <a href="mailto:za0153715@gmail.com">za0153715@gmail.com</a></p>
+        <p><strong>Based in:</strong> Larkana, Pakistan</p>
+        <p><strong>Working:</strong> Remote, worldwide</p>
+        <p><strong>Founder:</strong> Zubair Ahmed — 2nd-year Pharm-D student, SMBBMU Larkana</p>
+        <p><strong>Research:</strong> <a href="https://zubair0153715.github.io/daily-health-papers/" target="_blank" rel="noopener">284 open research papers</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <strong style="color:#fff">Zynphora AI Technologies</strong><br>
+      <small>Intelligent Technology for Healthcare</small>
+    </div>
+    <div>
+      <a href="#solutions">Solutions</a> · <a href="#demos">Live Demos</a> · <a href="#about">About</a> · <a href="#pricing">Pricing</a> · <a href="#contact">Contact</a>
+    </div>
+    <div>
+      <small>© <span id="year"></span> Zynphora AI Technologies · Larkana, Pakistan · Remote worldwide</small><br>
+      <small>Demos use synthetic data. No patient data before a signed agreement / BAA.</small>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+var btn = document.getElementById('menuBtn'), links = document.getElementById('navLinks');
+btn.addEventListener('click', function(){ links.classList.toggle('open'); });
+links.addEventListener('click', function(e){ if(e.target.tagName==='A') links.classList.remove('open'); });
+</script>
+</body>
+</html>
